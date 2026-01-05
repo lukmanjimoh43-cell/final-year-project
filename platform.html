@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAdapt NG - Adaptive Learning Platform</title>
+    <meta name="description" content="Offline-first adaptive learning platform for Nigerian secondary school students">
+    <meta name="theme-color" content="#1E6B52">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Icons -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    
+    <!-- Chart.js for progress dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <h1>EduAdapt <span class="logo-ng">NG</span></h1>
+                <p class="tagline">Personalized Learning for Every Nigerian Student</p>
+            </div>
+            <div class="nav-controls">
+                <button id="toggle-theme" class="theme-btn" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="install-btn" class="install-btn" style="display: none;">
+                    📥 Install App
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Subject Selection Screen -->
+        <section id="subject-screen" class="screen active">
+            <div class="screen-header">
+                <h2>📚 Select Your Subject</h2>
+                <p>Choose a subject to begin your adaptive learning journey</p>
+            </div>
+            
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="chemistry">
+                    <div class="subject-icon">🧪</div>
+                    <h3>Chemistry</h3>
+                    <p class="subject-info">60 NECO Questions</p>
+                    <p class="subject-desc">Atomic structure, bonding, stoichiometry, organic chemistry</p>
+                    <div class="progress-circle" data-progress="0">
+                        <span>0%</span>
+                    </div>
+                    <button class="subject-btn">Start Learning</button>
+                </div>
+                
+                <div class="subject-card" data-subject="mathematics">
+                    <div class="subject-icon">📐</div>
+                    <h3>Mathematics</h3>
+                    <p class="subject-info">59 NECO Questions</p>
+                    <p class="subject-desc">Algebra, geometry, calculus, statistics, trigonometry</p>
+                    <div class="progress-circle" data-progress="0">
+                        <span>0%</span>
+                    </div>
+                    <button class="subject-btn">Start Learning</button>
+                </div>
+                
+                <div class="subject-card" data-subject="english">
+                    <div class="subject-icon">🔤</div>
+                    <h3>English</h3>
+                    <p class="subject-info">60 Oral Test Questions</p>
+                    <p class="subject-desc">Phonetics, stress patterns, rhyming, grammar</p>
+                    <div class="progress-circle" data-progress="0">
+                        <span>0%</span>
+                    </div>
+                    <button class="subject-btn">Start Learning</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-link">
+                <button id="view-dashboard" class="dashboard-btn">
+                    📊 View Progress Dashboard
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <button id="back-to-subjects" class="back-btn">← Back</button>
+                <div class="quiz-info">
+                    <h2 id="current-subject">Chemistry</h2>
+                    <div class="difficulty-badge" id="difficulty-display">Easy</div>
+                </div>
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span id="score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Question</span>
+                        <span id="question-counter" class="stat-value">1/10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Streak</span>
+                        <span id="streak-counter" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-content">
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="topic-tag" id="topic-tag">Atomic Structure</span>
+                        <span class="calc-indicator" id="calc-indicator" style="display: none;">🧮 Calculator Available</span>
+                    </div>
+                    
+                    <h3 id="question-text">What is the atomic mass of an atom?</h3>
+                    
+                    <div id="options-container" class="options-container">
+                        <!-- Options will be inserted here by JavaScript -->
+                    </div>
+                    
+                    <div class="hint-section">
+                        <button id="hint-btn" class="hint-btn">💡 Show Hint</button>
+                        <div id="hint-text" class="hint-text" style="display: none;">
+                            <strong>Hint:</strong> The atomic mass consists of protons and neutrons in the nucleus.
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-toggle">
+                        <button id="toggle-calculator" class="calc-toggle-btn">
+                            🧮 Open Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button id="next-btn" class="btn next-btn" disabled>
+                        Next Question →
+                    </button>
+                    <button id="restart-btn" class="btn restart-btn">
+                        🔄 Restart Quiz
+                    </button>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress: </span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Modal -->
+        <div id="calculator-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🧮 Scientific Calculator</h3>
+                    <button id="close-calculator" class="close-btn">&times;</button>
+                </div>
+                <div class="calculator-container">
+                    <div class="calculator-display">
+                        <input type="text" id="calc-display" readonly value="0">
+                        <div id="calc-history" class="calc-history"></div>
+                    </div>
+                    <div class="calculator-buttons">
+                        <!-- Calculator buttons will be inserted by JavaScript -->
+                    </div>
+                </div>
+                <div class="calculator-note">
+                    <p>💡 This calculator is available for Mathematics and Chemistry questions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen" class="screen">
+            <div class="dashboard-header">
+                <button id="back-from-dashboard" class="back-btn">← Back</button>
+                <h2>📊 Learning Progress Dashboard</h2>
+                <p>Track your performance across all subjects</p>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <h3>Total Questions</h3>
+                        <p id="total-questions">179</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <h3>Questions Answered</h3>
+                        <p id="answered-questions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <h3>Overall Accuracy</h3>
+                        <p id="overall-accuracy">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <h3>Best Streak</h3>
+                        <p id="best-streak">0</p>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>📈 Subject Performance</h3>
+                        <canvas id="subject-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>🎯 Accuracy Over Time</h3>
+                        <canvas id="accuracy-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="detailed-progress">
+                    <h3>📋 Detailed Progress by Subject</h3>
+                    <div id="subject-details" class="subject-details">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="dashboard-actions">
+                    <button id="export-data" class="action-btn">📥 Export Progress Data</button>
+                    <button id="reset-data" class="action-btn reset-btn">🔄 Reset All Progress</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offline Indicator -->
+        <div id="offline-indicator" class="offline-indicator">
+            <span>📶 You are currently offline. App is working in offline mode.</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>EduAdapt NG - Final Year Project | Confluence University of Science & Technology</p>
+                <p>📱 Works offline | 💾 Saves your progress | 🎯 Adaptive learning</p>
+            </div>
+            <div class="footer-tech">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">PWA</span>
+                <span class="tech-badge">IndexedDB</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="calculator.js"></script>
+    
+    <!-- Initialize Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered:', registration);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
